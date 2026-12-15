@@ -119,4 +119,31 @@
   buyut.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') goster(sira - 1); if (e.key === 'ArrowRight') goster(sira + 1); });
   ciz();
 
+  // ömür (Pamukkale Havuz blogundaki tablo)
+  const tablo = {
+    5:[['Çok iyi','Gövde sağlamdır. Yüzey ve derzlerde rutin bakım yapılır.',0],['Çok iyi','Yüzey parlaklığı ve bütünlüğü büyük ölçüde korunur.',0],['İyi','Liner genel olarak iyi durumdadır; renk ve yüzey kontrolü yapılır.',1]],
+    10:[['İyi','Yüzey kaplaması ve derzlerde bakım ihtiyacı başlayabilir.',1],['Çok iyi','Doğru bakım ile gövde ve yüzey kullanılmaya devam eder.',0],['Bakım dönemi','Linerın durumuna göre yenileme gündeme gelebilir.',2]],
+    15:[['Bakım ihtiyacı artar','Kaplama, derz ve tesisat kontrolleri önem kazanır.',2],['İyi','Yüzey kontrolü ve gerekli lokal bakım yapılır.',1],['Yenileme ihtiyacı','Liner yenilenmiş olabilir veya yenileme gerekebilir.',3]],
+    20:[['Orta / iyi','Yüzey yenileme, derz ve tesisat bakımları gerekebilir.',2],['İyi','Kaliteli üretim ve doğru bakım ile kullanım devam edebilir.',1],['Kapsamlı bakım','Liner ve destek sistemleri detaylı olarak kontrol edilmelidir.',3]],
+    25:[['Bakım / yenileme dönemi','Yüzey ve yardımcı sistemler kapsamlı incelenir.',2],['İyi / orta','Yüzey ve bağlantılar kontrol edilerek gerekli bakım yapılır.',1],['Yenileme ağırlıklı','Linerın yanı sıra alt yapı ve destek elemanları incelenir.',3]],
+    30:[['Kapsamlı bakım','Yüzey, tesisat ve yapısal durum birlikte değerlendirilir.',2],['Bakım dönemi','Yüzey yenileme ihtiyacı değerlendirilebilir.',2],['Büyük yenileme','Liner ve yardımcı yapıların kapsamlı yenilenmesi gerekebilir.',4]],
+    35:[['Yapısal kontrol','Betonarme gövde ve tüm tesisat detaylı incelenir.',2],['Kapsamlı kontrol','Kabuk, yüzey ve bağlantılar değerlendirilir.',2],['Kapsamlı renovasyon','Sistemlerin önemli bölümünde yenileme gündeme gelebilir.',4]],
+    40:[['Doğru yapılmışsa kullanılabilir','Yapısal durum ve yüzeyler kapsamlı kontrol edilmelidir.',1],['Yüksek yaş','Kaliteli bir havuz hâlâ kullanılabilir; kapsamlı uzman kontrolü gerekir.',2],['Yenileme / revizyon','Liner, destek ve tesisat sistemlerinin kapsamlı yenilenmesi gerekebilir.',4]],
+  };
+  const renk = ['#3fa955', '#8db83a', '#e0a91c', '#e2762f', '#d4473c'];
+  const yil = document.getElementById('yil'), cikti = document.getElementById('yil-cikti'), turlar = [...document.querySelectorAll('.tur')];
+  const omur = () => {
+    cikti.textContent = `${yil.value} yaşında`;
+    yil.style.setProperty('--v', yil.value);
+    document.querySelectorAll('.yas-cetvel span').forEach(s => s.classList.toggle('sec', s.textContent === yil.value));
+    const tl = document.getElementById('turler');
+    if (!azHareket) { tl.classList.add('yeni'); requestAnimationFrame(() => requestAnimationFrame(() => tl.classList.remove('yeni'))); }
+    tablo[yil.value].forEach(([d, n, s], i) => {
+      turlar[i].querySelector('.durum').textContent = d;
+      turlar[i].querySelector('.not').textContent = n;
+      turlar[i].style.setProperty('--d', renk[s]);
+    });
+  };
+  yil.addEventListener('input', omur);
+  omur();
 })();
