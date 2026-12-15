@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"HomeAndConstructionBusiness","name":"Pamukkale Havuz","url":"https://pamukkalehavuz.com.tr/","logo":"https://pamukkalehavuz.com.tr/brand/pamukkalehavuz-logo-1200.png","telephone":"+902582634875","email":"orhan@pamukkalehavuz.com.tr","parentOrganization":{"@type":"Organization","name":"Aquaredox Su Teknolojileri San. ve Tic. Ltd. Şti."},"foundingDate":"2000","address":{"@type":"PostalAddress","streetAddress":"Pelitlibağ Mh. Hürriyet Cad. No:96/A","addressLocality":"Pamukkale","addressRegion":"Denizli","postalCode":"20100","addressCountry":"TR"},"geo":{"@type":"GeoCoordinates","latitude":37.7707735,"longitude":29.0949669},"areaServed":"Denizli","sameAs":["https://www.instagram.com/pamukkalehavuz/"]},
@@ -120,28 +120,41 @@
   </section>
 
   <section class="omur" id="omur" aria-labelledby="omur-b">
-    <div class="kap">
-      <h2 id="omur-b">Havuz kaç yıl dayanır?</h2>
-      <figure class="grafik">
-        <ul class="gosterge" aria-hidden="true">
-          <li style="--c:#0B6FA8"><i></i>Polyester</li>
-          <li style="--c:#C2701E"><i></i>Betonarme</li>
-          <li style="--c:#5E7A2E" class="kesik"><i></i>Prefabrik + liner</li>
-        </ul>
-        <div class="grafik-cizim" id="grafik"></div>
+    <div class="kap omur-izgara">
+      <figure class="omur-foto">
+        <img src="img/is/ibwj5591.webp" alt="Yerine oturmuş serbest form polyester havuz" width="750" height="1000" loading="lazy">
       </figure>
-      <div class="tablo-kap gizli">
-        <table class="omur-tablo">
-          <caption>Havuz türlerinin yaşa göre durumu</caption>
-          <thead><tr id="yil-satiri"><th scope="col"><span class="gizli">Havuz türü</span></th></tr></thead>
-          <tbody id="omur-govde"></tbody>
-        </table>
+      <div class="omur-metin">
+        <h2 id="omur-b">Havuz kaç yıl dayanır?</h2>
+        <ol class="yillar">
+          <li>
+            <p class="yil-no">5. yıl</p>
+            <p class="yil-cumle">Üç havuz da yeni gibi. Betonarmede derzlere rutin bakım yapılır.</p>
+            <ul class="durumlar"><li class="d0"><span>Polyester</span>Çok iyi</li><li class="d0"><span>Betonarme</span>Çok iyi</li><li class="d1"><span>Prefabrik + liner</span>İyi</li></ul>
+          </li>
+          <li>
+            <p class="yil-no">10. yıl</p>
+            <p class="yil-cumle">Linerda yenileme konuşulmaya başlar, betonarmede kaplama ve derz bakımı gelir. Polyester ilk günkü gibi.</p>
+            <ul class="durumlar"><li class="d0"><span>Polyester</span>Çok iyi</li><li class="d1"><span>Betonarme</span>İyi</li><li class="d2"><span>Prefabrik + liner</span>Bakım</li></ul>
+          </li>
+          <li>
+            <p class="yil-no">15. yıl</p>
+            <p class="yil-cumle">Liner büyük olasılıkla yenilenmiştir. Betonarmede tesisat ve kaplama kontrolleri önem kazanır.</p>
+            <ul class="durumlar"><li class="d1"><span>Polyester</span>İyi</li><li class="d2"><span>Betonarme</span>Bakım</li><li class="d3"><span>Prefabrik + liner</span>Yenileme</li></ul>
+          </li>
+          <li>
+            <p class="yil-no">30. yıl</p>
+            <p class="yil-cumle">Linerlı havuzda destek sistemleriyle birlikte büyük yenileme gerekir. Polyesterde yüzey yenilemesi değerlendirilir.</p>
+            <ul class="durumlar"><li class="d2"><span>Polyester</span>Bakım</li><li class="d2"><span>Betonarme</span>Bakım</li><li class="d4"><span>Prefabrik + liner</span>Büyük yenileme</li></ul>
+          </li>
+          <li>
+            <p class="yil-no">40. yıl</p>
+            <p class="yil-cumle">Doğru yapılmış betonarme ve kaliteli polyester hâlâ kullanılabilir; ikisi de kapsamlı uzman kontrolünden geçer.</p>
+            <ul class="durumlar"><li class="d2"><span>Polyester</span>Bakım</li><li class="d1"><span>Betonarme</span>İyi</li><li class="d4"><span>Prefabrik + liner</span>Büyük yenileme</li></ul>
+          </li>
+        </ol>
+        <p class="omur-dip">Düzenli bakımı yapılan havuzlar için genel bir tablodur, garanti değildir.</p>
       </div>
-      <div class="secili" id="secili" aria-live="polite">
-        <p class="secili-yil" id="secili-yil"></p>
-        <dl id="secili-liste"></dl>
-      </div>
-      <p class="omur-dip">Düzenli bakımı yapılan havuzlar için genel bir tablodur, garanti değildir.</p>
     </div>
   </section>
 
@@ -198,6 +211,6 @@
   <a href="https://wa.me/905537534875" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp-logo"/></svg>WhatsApp</a>
 </nav>
 
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>
