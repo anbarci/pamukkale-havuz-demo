@@ -88,21 +88,36 @@
     ['betonarme-havuz-10','betonarme','Betonarme havuz'],
     ['betonarme-havuz-11','betonarme','Betonarme havuz'],
   ];
-  const kolaj = document.getElementById('kolaj');
-  kolaj.innerHTML = isler.map(([f, t, a]) => `<li data-tur="${t}"><button type="button" aria-label="Büyüt: ${a}"><img src="img/is/${f}.webp" alt="${a}" loading="lazy"></button></li>`).join('');
-  const kolajImg = [...kolaj.querySelectorAll('img')];
-  kolajImg.forEach(img => img.addEventListener('load', () => { img.width = img.naturalWidth; img.height = img.naturalHeight; }, { once: true }));
+  const secki = {
+    polyester: ['kdzq2233','ibwj5591','uoec1367','rjbe1478','azzz1671','qryp7163'],
+    betonarme: ['betonarme-havuz-9','aojm9507','betonarme-havuz-4','betonarme-havuz-7','betonarme-havuz-1','aupc0395'],
+  };
+  const mozaik = document.getElementById('mozaik'), hepsi = document.getElementById('hepsi'), buyut = document.getElementById('buyut'), bImg = buyut.querySelector('img');
+  let tur = 'polyester', liste = [], sira = 0;
+  const ciz = () => {
+    liste = isler.filter(x => x[1] === tur);
+    mozaik.innerHTML = secki[tur].map(f => `<li><button type="button" data-f="${f}" aria-label="Büyüt"><img src="img/is/${f}.webp" alt="${tur === 'polyester' ? 'Polyester' : 'Betonarme'} havuz" loading="lazy"></button></li>`).join('');
+    document.getElementById('hepsi-yazi').textContent = `${liste.length} ${tur} havuzun hepsi`;
+  };
+  const goster = i => { sira = (i + liste.length) % liste.length; bImg.src = `img/is/${liste[sira][0]}.webp`; bImg.alt = liste[sira][2]; };
+  const ac = i => { goster(i); if (!buyut.open) buyut.showModal(); };
   document.querySelector('.suzgec').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
+    const b = e.target.closest('button'); if (!b || b.dataset.suz === tur) return;
     b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    kolaj.querySelectorAll('li').forEach(li => { li.hidden = b.dataset.suz !== 'hepsi' && li.dataset.tur !== b.dataset.suz; });
+    tur = b.dataset.suz;
+    if (azHareket) return ciz();
+    mozaik.classList.add('degisiyor');
+    setTimeout(() => { ciz(); requestAnimationFrame(() => mozaik.classList.remove('degisiyor')); }, 300);
   });
-  const buyut = document.getElementById('buyut');
-  kolaj.addEventListener('click', e => {
-    const img = e.target.closest('button')?.querySelector('img'); if (!img) return;
-    buyut.querySelector('img').src = img.src; buyut.querySelector('img').alt = img.alt; buyut.showModal();
+  mozaik.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ac(liste.findIndex(x => x[0] === b.dataset.f)); });
+  hepsi.addEventListener('click', () => ac(0));
+  buyut.addEventListener('click', e => {
+    if (e.target === buyut || e.target.closest('.kapat')) buyut.close();
+    else if (e.target.closest('.geri')) goster(sira - 1);
+    else if (e.target.closest('.ileri')) goster(sira + 1);
   });
-  buyut.addEventListener('click', e => { if (e.target === buyut || e.target.closest('.kapat')) buyut.close(); });
+  buyut.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') goster(sira - 1); if (e.key === 'ArrowRight') goster(sira + 1); });
+  ciz();
 
   // ömür (Pamukkale Havuz blogundaki tablo)
   const tablo = {

@@ -93,18 +93,24 @@ section{scroll-margin-top:var(--ust-h)}
 /* işler */
 .isler{padding:clamp(70px,10vw,130px) 0}
 .isler-bas{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-.suzgec{display:flex;gap:8px;flex-wrap:wrap}
-.suzgec button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ayrac);background:var(--beyaz);cursor:pointer;font-weight:500}
-.suzgec button[aria-pressed="true"]{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
-.kolaj{list-style:none;margin:0;padding:0;columns:3 300px;column-gap:14px}
-.kolaj li{break-inside:avoid;margin-bottom:14px}
-.kolaj li[hidden]{display:none}
-.kolaj button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--r);overflow:hidden}
-.kolaj img{width:100%;height:auto;transition:transform .5s}
-.kolaj button:hover img{transform:scale(1.03)}
+.suzgec{display:flex;gap:6px;padding:6px;background:#E4ECEA;border-radius:999px;box-shadow:inset 0 1px 3px rgb(var(--golge-renk) / .12)}
+.suzgec button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:none;cursor:pointer;font-weight:500;color:var(--yazi2)}
+.suzgec button span{font-size:.85em;color:var(--yazi2);margin-left:2px}
+.suzgec button[aria-pressed="true"]{background:var(--beyaz);color:var(--murekkep);font-weight:600;box-shadow:0 2px 8px -3px rgb(var(--golge-renk) / .35)}
+.mozaik{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,clamp(150px,17vw,230px));grid-template-areas:"a a b d" "a a c d" "e e f f";gap:12px}
+.mozaik li:nth-child(1){grid-area:a}.mozaik li:nth-child(2){grid-area:b}.mozaik li:nth-child(3){grid-area:c}.mozaik li:nth-child(4){grid-area:d}.mozaik li:nth-child(5){grid-area:e}.mozaik li:nth-child(6){grid-area:f}
+.mozaik button{display:block;width:100%;height:100%;padding:0;border:0;background:#DCE4E1;cursor:zoom-in;border-radius:var(--r);overflow:hidden}
+.mozaik img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .35s}
+.mozaik button:hover img{transform:scale(1.03)}
+.mozaik.degisiyor img{opacity:0}
+.hepsi{display:flex;align-items:center;gap:10px;margin:22px 0 0 auto;min-height:44px;padding:0;border:0;background:none;font:600 1.05rem/1 var(--govde);color:var(--mavi);cursor:pointer}
+.hepsi:hover{text-decoration:underline;text-underline-offset:4px}
 .buyut{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh}
 .buyut::backdrop{background:rgb(10 24 34 / .86)}
 .buyut img{max-height:88vh;width:auto;border-radius:var(--r)}
+.git{position:absolute;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:999px;border:0;background:var(--beyaz);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px -8px rgb(0 0 0 / .5)}
+.git.geri{left:12px}.git.ileri{right:12px}
+.git svg,.kapat svg{width:22px;height:22px}
 .kapat{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:999px;border:0;background:var(--beyaz);display:grid;place-items:center;cursor:pointer}
 
 /* ömür */
@@ -190,8 +196,9 @@ details p{padding:0 0 22px;color:var(--yazi2);max-width:66ch}
   .bicim label{flex:1}
   .bicim span{text-align:center;padding:11px 8px}
   .desen-secim .dugme{width:100%;justify-content:center}
-  .kolaj{columns:2 140px;column-gap:8px}
-  .kolaj li{margin-bottom:8px}
+  .isler-bas{align-items:start}
+  .mozaik{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,128px);grid-template-areas:"a a" "a a" "b c" "d e" "f f";gap:8px}
+  .hepsi{margin-left:0}
   .cubuk{display:grid;grid-template-columns:1fr 1fr;gap:0;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgb(255 255 255 / .97);border-top:1px solid var(--ayrac)}
   .cubuk a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-weight:600;text-decoration:none;background:var(--murekkep);color:#fff}
   .cubuk a:first-child{border-radius:999px 0 0 999px;box-shadow:inset -1px 0 0 rgb(255 255 255 / .18)}
