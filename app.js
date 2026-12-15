@@ -144,6 +144,16 @@
       turlar[i].style.setProperty('--d', renk[s]);
     });
   };
+  const sabitle = () => {
+    const tl = document.getElementById('turler'), v = yil.value;
+    cikti.style.minWidth = tl.style.minHeight = '';
+    let gen = 0, boy = 0;
+    Object.keys(tablo).forEach(k => { yil.value = k; omur(); gen = Math.max(gen, cikti.offsetWidth); boy = Math.max(boy, tl.offsetHeight); });
+    yil.value = v; omur();
+    cikti.style.minWidth = gen + 'px'; tl.style.minHeight = boy + 'px';
+  };
   yil.addEventListener('input', omur);
-  omur();
+  sabitle();
+  document.fonts.ready.then(sabitle);
+  let gecikme; addEventListener('resize', () => { clearTimeout(gecikme); gecikme = setTimeout(sabitle, 150); });
 })();
