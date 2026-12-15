@@ -130,16 +130,18 @@
     35:[['Yapısal kontrol','Betonarme gövde ve tüm tesisat detaylı incelenir.',2],['Kapsamlı kontrol','Kabuk, yüzey ve bağlantılar değerlendirilir.',2],['Kapsamlı renovasyon','Sistemlerin önemli bölümünde yenileme gündeme gelebilir.',4]],
     40:[['Doğru yapılmışsa kullanılabilir','Yapısal durum ve yüzeyler kapsamlı kontrol edilmelidir.',1],['Yüksek yaş','Kaliteli bir havuz hâlâ kullanılabilir; kapsamlı uzman kontrolü gerekir.',2],['Yenileme / revizyon','Liner, destek ve tesisat sistemlerinin kapsamlı yenilenmesi gerekebilir.',4]],
   };
-  const renk = ['#3fa955', '#8db83a', '#e0a91c', '#e2762f', '#d4473c'];
-  const yil = document.getElementById('yil'), cikti = document.getElementById('yil-cikti'), turlar = [...document.querySelectorAll('.tur')];
-  const omur = () => {
-    cikti.textContent = `${yil.value} yaşında`;
-    tablo[yil.value].forEach(([d, n, s], i) => {
-      turlar[i].querySelector('.durum').textContent = d;
-      turlar[i].querySelector('.not').textContent = n;
-      turlar[i].style.setProperty('--d', renk[s]);
-    });
+  const kisa = ['Çok iyi', 'İyi', 'Bakım', 'Yenileme', 'Büyük yenileme'];
+  const ton = ['#CFEBD5', '#E3F0C6', '#F8E6B4', '#F6D3BC', '#F2BFB9'];
+  const turAd = ['Betonarme', 'Polyester', 'Prefabrik + liner'];
+  const yillar = Object.keys(tablo);
+  document.getElementById('yil-satiri').insertAdjacentHTML('beforeend', yillar.map(y => `<th scope="col"><button type="button" data-yil="${y}" aria-pressed="false">${y}<small>. yıl</small></button></th>`).join(''));
+  document.getElementById('omur-govde').innerHTML = turAd.map((ad, i) => `<tr${i === 1 ? ' class="one"' : ''}><th scope="row">${ad}</th>${yillar.map(y => `<td data-yil="${y}" style="--s:${ton[tablo[y][i][2]]}">${kisa[tablo[y][i][2]]}</td>`).join('')}</tr>`).join('');
+  const sec = y => {
+    document.querySelectorAll('#yil-satiri button').forEach(b => b.setAttribute('aria-pressed', b.dataset.yil === y));
+    document.querySelectorAll('.omur-tablo td').forEach(td => td.classList.toggle('sec', td.dataset.yil === y));
+    document.getElementById('secili-yil').textContent = `${y} yaşında`;
+    document.getElementById('secili-liste').innerHTML = tablo[y].map(([d, n], i) => `<div><dt>${turAd[i]}</dt><dd><b>${d}.</b> ${n}</dd></div>`).join('');
   };
-  yil.addEventListener('input', omur);
-  omur();
+  document.querySelector('.omur-tablo').addEventListener('click', e => { const el = e.target.closest('[data-yil]'); if (el) sec(el.dataset.yil); });
+  sec('10');
 })();
