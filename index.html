@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"HomeAndConstructionBusiness","name":"Pamukkale Havuz","url":"https://pamukkalehavuz.com.tr/","logo":"https://pamukkalehavuz.com.tr/brand/pamukkalehavuz-logo-1200.png","telephone":"+902582634875","email":"orhan@pamukkalehavuz.com.tr","parentOrganization":{"@type":"Organization","name":"Aquaredox Su Teknolojileri San. ve Tic. Ltd. Şti."},"foundingDate":"2000","address":{"@type":"PostalAddress","streetAddress":"Pelitlibağ Mh. Hürriyet Cad. No:96/A","addressLocality":"Pamukkale","addressRegion":"Denizli","postalCode":"20100","addressCountry":"TR"},"geo":{"@type":"GeoCoordinates","latitude":37.7707735,"longitude":29.0949669},"areaServed":"Denizli","sameAs":["https://www.instagram.com/pamukkalehavuz/"]},
@@ -122,9 +122,17 @@
   <section class="omur" id="omur" aria-labelledby="omur-b">
     <div class="kap">
       <h2 id="omur-b">Havuz kaç yıl dayanır?</h2>
-      <div class="tablo-kap">
+      <figure class="grafik">
+        <ul class="gosterge" aria-hidden="true">
+          <li style="--c:#0B6FA8"><i></i>Polyester</li>
+          <li style="--c:#C2701E"><i></i>Betonarme</li>
+          <li style="--c:#5E7A2E" class="kesik"><i></i>Prefabrik + liner</li>
+        </ul>
+        <div class="grafik-cizim" id="grafik"></div>
+      </figure>
+      <div class="tablo-kap gizli">
         <table class="omur-tablo">
-          <caption class="gizli">Havuz türlerinin yaşa göre durumu. Bir yaşa dokunun, ayrıntısı altta açılır.</caption>
+          <caption>Havuz türlerinin yaşa göre durumu</caption>
           <thead><tr id="yil-satiri"><th scope="col"><span class="gizli">Havuz türü</span></th></tr></thead>
           <tbody id="omur-govde"></tbody>
         </table>
@@ -190,6 +198,6 @@
   <a href="https://wa.me/905537534875" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp-logo"/></svg>WhatsApp</a>
 </nav>
 
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

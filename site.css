@@ -116,6 +116,13 @@ section{scroll-margin-top:var(--ust-h)}
 /* ömür */
 .omur{background:#E4ECEA;color:var(--murekkep);padding:clamp(70px,10vw,130px) 0}
 .omur h2{color:var(--murekkep)}
+.grafik{margin:34px 0 0;background:var(--beyaz);border-radius:var(--r);padding:22px clamp(14px,2.4vw,30px) 14px;box-shadow:0 18px 36px -28px rgb(var(--golge-renk) / .55)}
+.gosterge{list-style:none;margin:0 0 6px;padding:0;display:flex;gap:22px;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+.gosterge li{display:flex;align-items:center;gap:8px}
+.gosterge i{width:22px;height:0;border-top:3px solid var(--c);border-radius:2px}
+.gosterge .kesik i{border-top-style:dashed}
+.grafik-cizim svg{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+.grafik-cizim svg:focus-visible{outline:3px solid var(--logo);outline-offset:6px;border-radius:8px}
 .tablo-kap{margin-top:34px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .omur-tablo{width:100%;min-width:760px;border-collapse:separate;border-spacing:4px;table-layout:fixed}
 .omur-tablo th:first-child{width:150px}

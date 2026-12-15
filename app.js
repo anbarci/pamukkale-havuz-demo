@@ -131,17 +131,46 @@
     40:[['Doğru yapılmışsa kullanılabilir','Yapısal durum ve yüzeyler kapsamlı kontrol edilmelidir.',1],['Yüksek yaş','Kaliteli bir havuz hâlâ kullanılabilir; kapsamlı uzman kontrolü gerekir.',2],['Yenileme / revizyon','Liner, destek ve tesisat sistemlerinin kapsamlı yenilenmesi gerekebilir.',4]],
   };
   const kisa = ['Çok iyi', 'İyi', 'Bakım', 'Yenileme', 'Büyük yenileme'];
-  const ton = ['#CFEBD5', '#E3F0C6', '#F8E6B4', '#F6D3BC', '#F2BFB9'];
   const turAd = ['Betonarme', 'Polyester', 'Prefabrik + liner'];
   const yillar = Object.keys(tablo);
-  document.getElementById('yil-satiri').insertAdjacentHTML('beforeend', yillar.map(y => `<th scope="col"><button type="button" data-yil="${y}" aria-pressed="false">${y}<small>. yıl</small></button></th>`).join(''));
-  document.getElementById('omur-govde').innerHTML = turAd.map((ad, i) => `<tr${i === 1 ? ' class="one"' : ''}><th scope="row">${ad}</th>${yillar.map(y => `<td data-yil="${y}" style="--s:${ton[tablo[y][i][2]]}">${kisa[tablo[y][i][2]]}</td>`).join('')}</tr>`).join('');
+  document.getElementById('yil-satiri').insertAdjacentHTML('beforeend', yillar.map(y => `<th scope="col">${y}. yıl</th>`).join(''));
+  document.getElementById('omur-govde').innerHTML = turAd.map((ad, i) => `<tr${i === 1 ? ' class="one"' : ''}><th scope="row">${ad}</th>${yillar.map(y => `<td>${kisa[tablo[y][i][2]]}</td>`).join('')}</tr>`).join('');
+  const seri = [[1, '#0B6FA8', 3.5, '', 0], [0, '#C2701E', 2.5, '', -5], [2, '#5E7A2E', 2.5, '7 6', 5]];
+  const grafik = document.getElementById('grafik');
+  let secYil = '10';
+  const cizGrafik = () => {
+    const W = grafik.clientWidth, dar = W < 600, H = dar ? 300 : 360;
+    const L = dar ? 92 : 128, R = dar ? 14 : 150, T = 22, B = 44, pw = W - L - R, ph = H - T - B;
+    const x = i => L + i * pw / (yillar.length - 1), y = s => T + s * ph / 4;
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" tabindex="0" role="img" aria-label="Havuz türlerinin 5-40 yıl arasındaki durumu, ${secYil}. yıl seçili. Sol ve sağ ok tuşlarıyla yıl değiştirin.">`;
+    kisa.forEach((k, i) => { s += `<line x1="${L}" x2="${W - R}" y1="${y(i)}" y2="${y(i)}" stroke="#DCE4E1"/><text x="${L - 14}" y="${y(i) + 4}" text-anchor="end" font-size="${dar ? 11.5 : 13}" fill="#405563">${k}</text>`; });
+    const si = yillar.indexOf(secYil);
+    s += `<rect x="${x(si) - 18}" y="${T - 12}" width="36" height="${ph + 24}" rx="10" fill="#EEF4F3"/>`;
+    yillar.forEach((yl, i) => { s += `<text x="${x(i)}" y="${H - 14}" text-anchor="middle" font-size="${dar ? 11.5 : 13}" font-weight="${yl === secYil ? 700 : 500}" fill="${yl === secYil ? '#10283A' : '#405563'}">${yl}${dar ? '' : '. yıl'}</text>`; });
+    seri.slice().reverse().forEach(([t, renk, kal, kesik, ofs]) => {
+      const nok = yillar.map((yl, i) => [x(i), y(tablo[yl][t][2]) + ofs]);
+      s += `<polyline points="${nok.map(p => p.join(',')).join(' ')}" fill="none" stroke="${renk}" stroke-width="${kal}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${kesik}"/>`;
+      nok.forEach(([px, py], i) => { const b = i === si; s += `<circle cx="${px}" cy="${py}" r="${b ? 7 : 4.5}" fill="${renk}" stroke="#fff" stroke-width="2"/>`; });
+      if (!dar) { const [px, py] = nok[nok.length - 1]; s += `<text x="${px + 14}" y="${py + 4}" font-size="13" font-weight="700" fill="#10283A">${turAd[t]}</text>`; }
+    });
+    yillar.forEach((yl, i) => { s += `<rect data-yil="${yl}" x="${x(i) - pw / 14}" y="0" width="${pw / 7}" height="${H}" fill="transparent"/>`; });
+    grafik.innerHTML = s + '</svg>';
+  };
   const sec = y => {
-    document.querySelectorAll('#yil-satiri button').forEach(b => b.setAttribute('aria-pressed', b.dataset.yil === y));
-    document.querySelectorAll('.omur-tablo td').forEach(td => td.classList.toggle('sec', td.dataset.yil === y));
+    secYil = y;
     document.getElementById('secili-yil').textContent = `${y} yaşında`;
     document.getElementById('secili-liste').innerHTML = tablo[y].map(([d, n], i) => `<div><dt>${turAd[i]}</dt><dd><b>${d}.</b> ${n}</dd></div>`).join('');
+    const odak = document.activeElement === grafik.querySelector('svg');
+    cizGrafik();
+    if (odak) grafik.querySelector('svg').focus();
   };
-  document.querySelector('.omur-tablo').addEventListener('click', e => { const el = e.target.closest('[data-yil]'); if (el) sec(el.dataset.yil); });
+  grafik.addEventListener('click', e => { const r = e.target.closest('[data-yil]'); if (r) sec(r.dataset.yil); });
+  grafik.addEventListener('pointerover', e => { const r = e.target.closest('[data-yil]'); if (r && e.pointerType === 'mouse' && r.dataset.yil !== secYil) sec(r.dataset.yil); });
+  grafik.addEventListener('keydown', e => {
+    const i = yillar.indexOf(secYil);
+    if (e.key === 'ArrowRight' && i < yillar.length - 1) { e.preventDefault(); sec(yillar[i + 1]); }
+    if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); sec(yillar[i - 1]); }
+  });
+  new ResizeObserver(() => cizGrafik()).observe(grafik);
   sec('10');
 })();
